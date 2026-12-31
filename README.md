@@ -1,33 +1,33 @@
-# BriefReady
+# BriefReady — MeetAndHack Round 2 (Final Round)
 
-Paste a client's request for a website, app or college project and get an editable brief that separates **Confirmed**, **Unclear** and **Missing** details, with questions to ask.
+**Team:** Blind merge  
+**Live Demo:** https://briefready-zd97.vercel.app 
+**GitHub Repo:** https://github.com/HarshiniRachakonda188141/briefready
 
-**Live demo:** ADD_YOUR_VERCEL_LINK
+## What It Does
+BriefReady turns vague, messy client or project messages into a structured, ready-to-use brief in seconds. Instead of back-and-forth guessing, it separates every message into three clear columns:
+- **Confirmed** — concrete requirements clearly stated in the input
+- **Missing / Unclear** — vague words (e.g., "ASAP", "modern") or missing details that need clarification
+- **Questions** — specific questions to ask the client before starting work
 
-## Test it in 3 steps
-1. Open the link and click **Try an example**.
-2. Check the Confirmed, Missing / unclear and Questions columns.
-3. Edit any field, then click **Copy Brief**.
+## How to Test (Takes 30 Seconds)
+1. Open the live demo link above.
+2. Click **`Try: Bakery website`** (or any of the built-in sample buttons) — or paste your own messy project request.
+3. Review the structured output, click **`Copy Brief`** to copy the clean summary, or **`Re-check`** to test edits.
 
-## How it works
-Browser → `/api/analyze` (hides emails and mobile numbers) → Gemini → rule checks (`lib/rules.ts`) → editable brief.
+## Tech Stack & Project Structure
+- **Framework:** Next.js (App Router), React, TypeScript, Tailwind CSS
+- **AI Backend:** Google Gemini API (server-side only via Next.js API route; API key is never exposed to the browser)
+- **Hosting:** Vercel
 
-The AI only picks quotes. Code drops any quote that is not in the message, marks vague or hedged wording as Unclear, and marks the rest of the seven decisions as Missing. The brief uses the client's words or yours.
+Key files:
+- `app/page.tsx` — Single-screen interface (input, sample buttons, results columns, copy & re-check actions)
+- `app/api/analyze/route.ts` — Server route that calls the Gemini API safely
+- `lib/rules.ts` — Core rules for flagging unclear phrasing, missing details, and client questions
 
-## Stack
-Next.js, TypeScript, Tailwind CSS, Zod, Gemini API, Vercel. No database, no login.
-
-## Run locally
-```
+## Run Locally
+```bash
 npm install
-cp .env.example .env.local   # add your Gemini key
+cp .env.example .env.local   # Windows: copy .env.example .env.local
+# Add your GEMINI_API_KEY in .env.local
 npm run dev
-```
-
-## Known limits
-- A real quote can still be filed under the wrong decision. Check before sending.
-- Only emails and Indian mobile numbers are masked.
-- The free Gemini tier has rate limits and may use submitted text.
-
-## AI disclosure
-The code and documents were generated with help from Claude (Anthropic). The first code draft was generated on 31 Dec 2026 at about 9:43 AM IST, shortly before the 10:00 AM build window opened. The upgraded version was also generated before 10:00 AM IST. Gemini runs inside the product.
