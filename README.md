@@ -2,6 +2,7 @@
 
 **Team:** Blind merge  
 **Live Demo:** https://briefready-zd97.vercel.app 
+
 **GitHub Repo:** https://github.com/HarshiniRachakonda188141/briefready
 
 ## What It Does
